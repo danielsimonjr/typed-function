@@ -4,13 +4,14 @@
   "title": "WASM Integration Completion",
   "week": "Week 1",
   "effort": "10-12 hours",
-  "status": "pending",
+  "status": "in_progress",
+  "_note": "Statuses verified against code 2026-12-28: tasks 1-4, 6 shipped (e6147d7, dd6585f, 16af967); task 5 open - only a WASM-fallback perf test exists (test/performance.test.ts), no JS-vs-WASM comparison and no WASM scenario in benchmark/benchmark.mjs.",
   "tasks": [
     {
       "id": 1,
       "category": "WASM Integration",
       "description": "Create unified dispatcher that routes to WASM when available - Wire WASM dispatch into the main dispatch flow",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 2,
       "files": ["src/dispatch/dispatcher.ts", "src/wasm/index.ts"],
       "lines": "varies"
@@ -19,7 +20,7 @@
       "id": 2,
       "category": "WASM Integration",
       "description": "Add WASM initialization hook to factory.ts - Allow typed instances to opt into WASM dispatch",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 1.5,
       "files": ["src/factory.ts"],
       "lines": "varies"
@@ -28,7 +29,7 @@
       "id": 3,
       "category": "WASM Integration",
       "description": "Implement type mask synchronization between JS and WASM - Ensure type registrations sync to WASM module",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 2,
       "files": ["src/wasm/type-masks.ts", "src/core/type-registry.ts"],
       "lines": "varies"
@@ -37,9 +38,9 @@
       "id": 4,
       "category": "Testing",
       "description": "Add WASM tests to coverage - Remove WASM exclusions from vitest.config.ts and add comprehensive tests",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 2,
-      "files": ["vitest.config.ts", "test/wasm-integration.test.ts"],
+      "files": ["vitest.config.ts", "test/wasm.test.ts", "test/wasm-unified.test.ts", "test/wasm-utils-coverage.test.ts"],
       "lines": "varies"
     },
     {
@@ -55,7 +56,7 @@
       "id": 6,
       "category": "Documentation",
       "description": "Document WASM opt-in usage in README - Add section explaining WASM benefits and usage",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 1,
       "files": ["README.md"],
       "lines": "varies"

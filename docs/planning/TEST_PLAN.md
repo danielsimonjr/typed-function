@@ -1,5 +1,9 @@
 # typed-function: Test Coverage Plan
 
+> **Status 2026-12-28**: All 10 sprints done (done, PRs #21-#26). Open remainder: measured
+> coverage 98.04% statements / 90.54% branches vs the 100% mission; vitest thresholds stay at
+> 70/65. Sprint task lists archived in `docs/archive/PHASE_2_SPRINT_*_TODO.json`.
+
 > **Mission**: Achieve 100% test coverage for the typed-function v5.0 TypeScript library through systematic, incremental testing improvements.
 
 ## Executive Summary
@@ -13,6 +17,9 @@ This plan provides a roadmap to increase test coverage from the current ~89% to 
 ---
 
 ## Current Test Coverage Summary
+
+> Figures recorded when the sprints closed. Run `npm run test:coverage` for current numbers;
+> the test count has since grown (see Test Files below).
 
 ```
 -------------------|---------|----------|---------|---------|-------------------
@@ -68,17 +75,20 @@ coverage: {
 | Functions  | 87.77%  | 99.12%  | 100%   | ✅ +11.35% |
 | Lines      | 89.60%  | 98.58%  | 100%   | ✅ +8.98% |
 
+> The ✅ marks progress made, not the 100% target: statements and branches still sit below
+> target (open — see the status note at the top).
+
 ---
 
 ## Test Infrastructure Overview
 
 ### Testing Framework
-- **Test Runner**: Vitest v4.0.15
+- **Test Runner**: Vitest ^4.1.8 (package.json, 2026-12-28)
 - **Coverage Provider**: V8 (built-in)
 - **Test Environment**: Node.js
 - **Coverage Reporters**: text, lcov, html
 
-### Current Test Files (35 files, 1137 tests)
+### Current Test Files (35 files, 1137 tests at sprint close; 60+ files and ~2000 test cases as of 2026-12-28)
 
 | Category | Test File | Description |
 |----------|-----------|-------------|
@@ -122,7 +132,10 @@ coverage: {
 
 ## Coverage Gap Analysis
 
-### Priority 1: Critical Gaps (0% Coverage)
+> All gaps below were closed by sprints 1-10 (done, PRs #21-#26). The percentages in this
+> section are the plan-start baseline.
+
+### ~~Priority 1: Critical Gaps (0% Coverage)~~ (done, PRs #21-#26)
 
 #### `src/index.ts` (Line 152)
 ```typescript
@@ -154,7 +167,7 @@ export function dispatchFind(argMasks: number[]): SignatureFunction | null {
 
 ---
 
-### Priority 2: Core Module Gaps
+### ~~Priority 2: Core Module Gaps~~ (done, PRs #21-#26)
 
 #### `src/core/conversion-manager.ts` (70.27% statements)
 
@@ -282,7 +295,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### Priority 3: Dispatch & Factory Gaps
+### ~~Priority 3: Dispatch & Factory Gaps~~ (done, PRs #21-#26)
 
 #### `src/dispatch/dispatcher.ts` (97.27% statements)
 
@@ -305,7 +318,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### Priority 4: WASM & Utils Gaps
+### ~~Priority 4: WASM & Utils Gaps~~ (done, PRs #21-#26)
 
 #### `src/wasm/fallback.ts` (96.03% statements)
 
@@ -323,9 +336,9 @@ values(): InternalTypeDef[] {
 
 ## Sprint Breakdown
 
-> **Status**: All 10 sprints completed. Test count increased from 552 to 1137 tests.
+> **Status**: All 10 sprints completed (done, PRs #21-#26; sprint task lists archived in `docs/archive/`). Test count increased from 552 to 1137 tests.
 
-### SPRINT 1: Entry Points & Index Files ✅ COMPLETED
+### ~~SPRINT 1: Entry Points & Index Files ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for main entry points and exports
 
@@ -342,7 +355,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 2: Conversion Manager Complete Coverage ✅ COMPLETED
+### ~~SPRINT 2: Conversion Manager Complete Coverage ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for conversion-manager.ts
 
@@ -360,7 +373,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 3: Error Factory Complete Coverage ✅ COMPLETED
+### ~~SPRINT 3: Error Factory Complete Coverage ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for error-factory.ts
 
@@ -379,7 +392,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 4: Signature Compiler Complete Coverage ✅ COMPLETED
+### ~~SPRINT 4: Signature Compiler Complete Coverage ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for signature-compiler.ts
 
@@ -398,7 +411,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 5: Signature Parser & Comparator ✅ COMPLETED
+### ~~SPRINT 5: Signature Parser & Comparator ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for parser and comparator modules
 
@@ -416,7 +429,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 6: Type Registry Complete Coverage ✅ COMPLETED
+### ~~SPRINT 6: Type Registry Complete Coverage ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for type-registry.ts
 
@@ -435,7 +448,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 7: Dispatch & Factory Edge Cases ✅ COMPLETED
+### ~~SPRINT 7: Dispatch & Factory Edge Cases ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for dispatcher.ts and factory.ts
 
@@ -454,7 +467,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 8: WASM & Utils Complete Coverage ✅ COMPLETED
+### ~~SPRINT 8: WASM & Utils Complete Coverage ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% coverage for WASM modules and utilities
 
@@ -471,7 +484,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 9: Branch Coverage Completion ✅ COMPLETED
+### ~~SPRINT 9: Branch Coverage Completion ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Achieve 100% branch coverage across all files
 
@@ -492,7 +505,7 @@ values(): InternalTypeDef[] {
 
 ---
 
-### SPRINT 10: Integration & Edge Case Testing ✅ COMPLETED
+### ~~SPRINT 10: Integration & Edge Case Testing ✅ COMPLETED~~ (done, PRs #21-#26)
 
 **Goal**: Comprehensive integration tests and final edge cases
 
@@ -581,11 +594,25 @@ npm run test:coverage
 | Functions | 87.77% | 99.12% | +11.35% |
 | Lines | 89.60% | 98.58% | +8.98% |
 
-All 10 sprints completed successfully.
+All 10 sprints completed successfully (done, PRs #21-#26). Figures above are as recorded at
+sprint close; the suite has since grown to 60+ test files and ~2000 test cases.
 
-### Updated Coverage Thresholds (After Completion)
+### Coverage Thresholds (current configuration, 2026-12-28)
 ```typescript
-// vitest.config.ts - Target configuration
+// vitest.config.ts - enforced today
+coverage: {
+  thresholds: {
+    statements: 70,
+    branches: 65,
+    functions: 70,
+    lines: 70
+  }
+}
+```
+
+### Open: 100% target configuration (not yet applied)
+```typescript
+// vitest.config.ts - apply after coverage reaches 100%
 coverage: {
   thresholds: {
     statements: 100,

@@ -1,4 +1,5 @@
 {
+  "_archive": "Archived 2026-12-28: completed (evidence: 87ac3ce fast-path 10 slots/3-param, 318e34f modern types in src/core/type-registry.ts:382-386, test/modern-types.test.ts, src/wasm/type-masks.ts bits).",
   "sprint": 2,
   "phase": 3,
   "title": "Modern Types & Extended Fast Path",

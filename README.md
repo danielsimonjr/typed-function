@@ -80,7 +80,7 @@ Install via npm:
 ## Usage
 
 Here are some usage examples. More examples are available in the
-[/examples](/examples) folder.
+[examples](./examples) folder.
 
 ```typescript
 import typed from 'typed-function';

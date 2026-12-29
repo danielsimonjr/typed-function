@@ -205,7 +205,7 @@ v5.0 is slightly larger due to TypeScript infrastructure, but the minified bundl
 
 - [GitHub Issues](https://github.com/josdejong/typed-function/issues)
 - [API Documentation](./API.md)
-- [Examples](./examples/)
+- [Examples](../examples/)
 
 ## Changelog
 

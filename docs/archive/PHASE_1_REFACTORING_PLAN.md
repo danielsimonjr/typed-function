@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: shipped as the v5.0 TypeScript/WASM rewrite — PRs #13-#21, release 37e70ac v5.0.0-alpha.4).
+
 # typed-function: TypeScript + AssemblyScript/WASM Refactoring Plan
 
 > **Mission**: Transform `typed-function` from a 2000-line monolithic JavaScript file into a blazingly fast, type-safe TypeScript library with WebAssembly-accelerated hot paths.
