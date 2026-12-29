@@ -2,6 +2,12 @@
 
 This document outlines issues encountered while integrating typed-function with math.js during the TypeScript/WASM refactoring effort, along with suggested improvements.
 
+> **Status 2026-12-28**: Shipped — Issue 1 (all three suggestions), 2.2, 3.2, 3.3, 4.2, 5.3
+> and 6.1, in `src/core/bundler-compat.ts`, `src/core/type-cache.ts`, `TypeDef.factory`
+> and `typed.config({ warnOnBigIntCoercion })` (commits 22f562e, 318e34f, 37e70ac; PR #27).
+> Everything else below is still open; failure counts come from the original math.js
+> integration run.
+
 ## Executive Summary
 
 During testing with Vitest/esbuild compilation, we encountered **1,684 failing tests** (27% of the test suite) primarily due to type recognition issues in typed-function. The JavaScript tests (Mocha) pass 100%, indicating these are compilation/bundler-specific issues.
@@ -48,7 +54,7 @@ When esbuild compiles classes, it may:
 
 ### Suggested Improvements
 
-#### 1. Symbol-based Type Identification
+#### ~~1. Symbol-based Type Identification~~ (done, 22f562e — `TYPE_SYMBOL`)
 Use `Symbol.for()` for type identification instead of prototype properties:
 
 ```typescript
@@ -74,7 +80,7 @@ class DenseMatrix {
 - No prototype chain dependency
 - Works across module boundaries
 
-#### 2. Brand Checking Pattern
+#### ~~2. Brand Checking Pattern~~ (done, 22f562e — `BRAND_SYMBOL`)
 Implement TypeScript-style branded types:
 
 ```typescript
@@ -88,7 +94,7 @@ function isDenseMatrix(x: unknown): x is DenseMatrix {
 }
 ```
 
-#### 3. Constructor Registry
+#### ~~3. Constructor Registry~~ (done, 22f562e — `registerConstructor` / WeakMap)
 Maintain an internal WeakMap of known constructors:
 
 ```typescript
@@ -136,7 +142,7 @@ convert: function(x) {
 }
 ```
 
-#### 2. Factory Function Pattern
+#### ~~2. Factory Function Pattern~~ (done, 22f562e — `factory?` on `TypeDef`, used in `type-registry.ts`)
 Provide a factory function wrapper option:
 
 ```typescript
@@ -187,7 +193,7 @@ typed.addConversions([
 ])
 ```
 
-#### 2. Type Coercion Warnings
+#### ~~2. Type Coercion Warnings~~ (done, 37e70ac — `typed.config({ warnOnBigIntCoercion })`, `factory.ts`)
 Add a warning mode that logs when implicit conversions cross BigInt boundaries:
 
 ```typescript
@@ -196,7 +202,7 @@ typed.config({
 })
 ```
 
-#### 3. Separate BigInt Type Signatures
+#### ~~3. Separate BigInt Type Signatures~~ (done, 318e34f — `BigInt` registered as a built-in type; no implicit bigint↔number conversion is registered)
 Consider requiring explicit signatures for BigInt operations:
 
 ```typescript
@@ -239,7 +245,7 @@ Object.defineProperty(DenseMatrix, 'name', {
 })
 ```
 
-#### 2. Don't Rely on Function.name for Type Identification
+#### ~~2. Don't Rely on Function.name for Type Identification~~ (done, 22f562e — `identifyType` uses `TYPE_SYMBOL`/constructor registry; `constructor.name` only appears in debug display, `src/debug.ts`)
 typed-function should not use `constructor.name` for type matching:
 
 ```typescript
@@ -291,7 +297,7 @@ function isMatrix(x) {
 }
 ```
 
-#### 3. WeakSet Registration
+#### ~~3. WeakSet Registration~~ (done, 22f562e — `registerInstance` / `isRegisteredInstance` WeakSet registry)
 ```typescript
 const matrices = new WeakSet()
 
@@ -315,7 +321,7 @@ With many type signatures and conversions, type resolution can become a bottlene
 
 ### Suggested Improvements
 
-#### 1. Type Caching
+#### ~~1. Type Caching~~ (done, 22f562e — `src/core/type-cache.ts`, `globalTypeCache` used in `factory.ts`)
 Cache type resolution results for repeated calls with same argument types:
 
 ```typescript
@@ -330,6 +336,9 @@ function resolveType(arg) {
 ```
 
 #### 2. Signature Indexing
+Status: partially addressed — the fast path gives direct slot access for the first
+10 signatures (87ac3ce, `src/dispatch/fast-path.ts`); the Map-based index below is
+not implemented.
 Build an index for faster signature lookup:
 
 ```typescript
@@ -353,16 +362,20 @@ const addNumbers = typed.specialize('add', ['number', 'number'])
 ## Recommended Implementation Priority
 
 1. **High Priority** (Fixes majority of failures)
-   - Symbol-based type identification (Issue 1)
-   - Explicit `new` in conversions (Issue 2)
+   - ~~Symbol-based type identification (Issue 1)~~ (done, 22f562e)
+   - Explicit `new` in conversions (Issue 2.1) — open, consumer-side fix in math.js
 
 2. **Medium Priority** (Improves robustness)
-   - Instance property checks instead of prototype chains (Issue 5)
-   - BigInt conversion handling (Issue 3)
+   - Instance property checks instead of prototype chains (Issue 5) — partially done: the
+     WeakSet registry shipped (5.3, done, 22f562e); the instance-property and duck-typing
+     patterns (5.1, 5.2) stay consumer-side guidance
+   - BigInt conversion handling (Issue 3) — partially done: `warnOnBigIntCoercion` and the
+     `BigInt` type shipped (done, 37e70ac, 318e34f); the Fraction conversion chain (3.1)
+     stays in math.js
 
 3. **Low Priority** (Performance/polish)
-   - Type caching (Issue 6)
-   - Warning modes
+   - ~~Type caching (Issue 6.1)~~ (done, 22f562e)
+   - ~~Warning modes~~ (done, 37e70ac — `warnOnBigIntCoercion`)
 
 ---
 
@@ -372,7 +385,7 @@ const addNumbers = typed.specialize('add', ['number', 'number'])
 |-----------------|----------------|-------------|
 | Node.js (no bundling) | ✅ 100% pass | ✅ 100% pass |
 | Mocha (CommonJS) | ✅ 100% pass | ✅ 100% pass |
-| Vitest/esbuild | ❌ 73% pass | ✅ Expected 95%+ |
+| Vitest/esbuild | ❌ 73% pass (original run) | ✅ addressed by `TYPE_SYMBOL`/constructor registry (done, 22f562e); covered by `test/bundler-compat.test.ts` and `test/mathjs-patterns.test.ts` |
 | Webpack | ⚠️ Untested | ✅ Expected 95%+ |
 | Rollup | ⚠️ Untested | ✅ Expected 95%+ |
 

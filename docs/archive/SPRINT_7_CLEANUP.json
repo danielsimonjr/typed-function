@@ -1,4 +1,5 @@
 {
+  "_archive": "Archived 2026-12-28: completed (evidence: package.json sideEffects:false, vitest coverage thresholds 70/65, test/fast-path.test.ts).",
   "sprint": 7,
   "name": "Code Quality & Cleanup",
   "description": "Cleanup legacy code, improve test coverage, and add quality gates",

@@ -1,4 +1,5 @@
 {
+  "_archive": "Archived 2026-12-28: completed (evidence: sprint status \"completed\"; test/signature-parser-comparator.test.ts from b3df0c7; PRs #21-#26).",
   "sprint": 5,
   "title": "Signature Parser & Comparator",
   "week": "Week 5",

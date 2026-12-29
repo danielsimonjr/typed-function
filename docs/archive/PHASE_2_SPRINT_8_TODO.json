@@ -1,4 +1,5 @@
 {
+  "_archive": "Archived 2026-12-28: completed (evidence: sprint status \"completed\"; test/wasm-utils-coverage.test.ts; PRs #21-#26).",
   "sprint": 8,
   "title": "WASM & Utils Complete Coverage",
   "week": "Week 8",

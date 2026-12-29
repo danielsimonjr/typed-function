@@ -1,4 +1,5 @@
 {
+  "_archive": "Archived 2026-12-28: completed (evidence: sprint status \"completed\", TEST_PLAN final results recorded; the unmet 100%-coverage target stays open in docs/planning/TEST_PLAN.md).",
   "sprint": 10,
   "title": "Integration & Edge Case Testing",
   "week": "Week 10",

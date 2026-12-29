@@ -5,6 +5,7 @@
   "week": "Week 3",
   "effort": "11-13 hours",
   "status": "in_progress",
+  "_note": "Statuses verified against code 2026-12-28: tasks 4-6 shipped (src/debug.ts event types, src/core/signature-inspector.ts, src/utils/performance.ts; added 4b1e424/e6147d7). Task 7 partial: @example tags exist in 9 files (factory, types, bundler-compat, debug, performance, signature-inspector, errors, minimal, type-masks) but not in dispatch or parser modules.",
   "tasks": [
     {
       "id": 1,
@@ -37,7 +38,7 @@
       "id": 4,
       "category": "Debug Mode",
       "description": "Enhance debug mode with structured event emitter - Add EventEmitter-style debugging",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 2,
       "files": ["src/debug.ts"],
       "lines": "varies"
@@ -46,7 +47,7 @@
       "id": 5,
       "category": "Tooling",
       "description": "Create signature introspection helper - Formatted signature output for debugging",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 1.5,
       "files": ["src/core/signature-inspector.ts"],
       "lines": "varies"
@@ -55,7 +56,7 @@
       "id": 6,
       "category": "Performance",
       "description": "Add performance timing utilities - Measure dispatch and creation times",
-      "status": "pending",
+      "status": "completed",
       "estimatedHours": 1.5,
       "files": ["src/utils/performance.ts"],
       "lines": "varies"

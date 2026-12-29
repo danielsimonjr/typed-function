@@ -130,4 +130,4 @@ typed-function is used by [math.js](https://mathjs.org/), a comprehensive mathem
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - System design and patterns
 - [COMPONENTS.md](./COMPONENTS.md) - Module and component details
 - [DATAFLOW.md](./DATAFLOW.md) - Data flow and execution paths
-- [HISTORY.md](../../HISTORY.md) - Version changelog
+- [CHANGELOG.md](../../CHANGELOG.md) - Version changelog
